@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold-Checked Black Friday — 210 Deals Scored and Checked Against Price History</title>
+<meta name="description" content="210 real Black Friday deals, each with a computed Deal Score and a price-history check. 87 new lows, $49,230 in total savings, checked 29 Nov 2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Black Friday 2026 &middot; Checked 29 Nov 2026</p>
+    <h1>Gold-Checked <span>Black Friday</span></h1>
+    <p class="sub">210 deals scored and checked against price history. No inflated list prices, no badge without proof — every deal carries its score, its previous low, and the source that showed it.</p>
+  </div>
+</header>
+
+<section class="stats wrap" id="stats" aria-label="Deal statistics"></section>
+
+<nav class="controls wrap" aria-label="Find deals">
+  <div class="row">
+    <input id="q" type="search" placeholder="Search a product or store…" aria-label="Search deals" autocomplete="off">
+    <select id="store" aria-label="Filter by store"><option value="">All stores</option></select>
+    <select id="discount" aria-label="Filter by discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="verdict" aria-label="Filter by verdict">
+      <option value="">Any verdict</option>
+      <option value="NEW LOW">New low only</option>
+      <option value="STRONG">Strong</option>
+      <option value="SOLID">Solid</option>
+      <option value="ROUTINE">Routine</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="verdict">Sort: best verdict first</option>
+      <option value="score">Sort: top scored</option>
+      <option value="saved">Sort: biggest dollars saved</option>
+      <option value="pct">Sort: biggest % off</option>
+      <option value="newlow">Sort: newest lows first</option>
+    </select>
+  </div>
+  <div class="row chips" id="cats" aria-label="Filter by category"></div>
+  <div class="row">
+    <button id="newlows" class="chip toggle" type="button" aria-pressed="false">New lows only</button>
+    <span id="count" class="count" aria-live="polite"></span>
+  </div>
+</nav>
+
+<section class="wrap rail" id="rail" aria-label="Biggest dollar savings"></section>
+
+<main class="wrap">
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>No deals match those filters. Loosen a filter or clear the search.</p>
+</main>
+
+<section class="wrap compare" id="compare" aria-label="Same product, different stores"></section>
+
+<section class="wrap notdeal" id="notdeal" aria-label="Not a deal"></section>
+
+<section class="wrap scoring" id="scoring">
+  <h2>How scoring works</h2>
+  <p>Every deal gets a Deal Score from 0 to 100, computed the same way for all 210 deals:</p>
+  <ul>
+    <li><strong>Discount depth</strong> — the percentage off is worth up to 90 points of weight: score starts at 0.9 &times; discount %.</li>
+    <li><strong>New low</strong> — +18 when the current price beats every previous low the source has tracked.</li>
+    <li><strong>Dollars saved</strong> — up to +12, at one point per $10 saved.</li>
+    <li><strong>Price-history strength</strong> — +8 when a named price tracker or deals source states the history.</li>
+    <li><strong>Cross-store check</strong> — +2 when the same product was also verified at another store.</li>
+  </ul>
+  <p>Verdicts follow the score and the history: <strong>NEW LOW</strong> means the lowest price ever tracked; <strong>STRONG</strong> is a genuinely deep cut; <strong>SOLID</strong> is a good price; <strong>ROUTINE</strong> is an ordinary sale. A deal whose history could not be verified never gets a new-low claim.</p>
+  <p class="fine">Prices were read at the named stores and deals sources on 29 Nov 2026 (WIB) / 28 Nov 2026 (UTC) and run through Cyber Monday, 30 Nov 2026, unless a deal says otherwise. Prices move and stock runs out — check the store page before you pay.</p>
+</section>
+
+<div id="detail" class="detail" hidden></div>
+
+<footer class="wrap foot">
+  <p>Gold-Checked Black Friday — 210 deals, 16 stores, 13 categories. Every price checked 29 Nov 2026. Sources are named on every card.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
